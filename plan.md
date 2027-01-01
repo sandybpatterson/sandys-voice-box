@@ -56,18 +56,34 @@ which mode you're in.
    sentences, generates chunk by chunk, stitches into one file, shows
    progress. A crash at sentence 40 of 50 shouldn't lose the first 39 —
    finished chunks are kept.
+5. **Full script, multiple voices (Script tab).** Paste a whole script
+   like a play — `NARRATOR: ...` / `SANDY: ...` / `DOCTOR: ...` — and
+   assign a library voice to each character once (the cast list). The
+   app finds every character name itself, generates line by line in the
+   right voice, and stitches one scene. Details that make it usable:
+   - **Per-line regenerate:** every line is its own take. One line sounds
+     wrong? Hit ↻ on just that line — the rest of the scene is untouched,
+     no regenerating 40 good lines to fix one bad one.
+   - **Pauses you control:** a default gap between lines (slider, e.g.
+     0.4s), per-line pause-after you can bump, and `[pause 2s]` written
+     right in the script for a dramatic beat.
+   - **Crash-safe like long text:** finished lines are kept on disk, so a
+     crash at line 40 of 50 loses nothing; reopen and it resumes.
+   - **Export both ways:** one stitched scene WAV/MP3, *and* a folder of
+     numbered per-line files (`001_narrator.wav`, `002_sandy.wav`, ...)
+     for editing elsewhere. Same takes, no re-generating.
+   - Editing a line's text or swapping a character's voice marks only
+     the affected lines stale — regenerate just those.
 
 **Tier 2 — makes it feel pro**
-5. **Delivery sliders:** speed, and Chatterbox's emotion/exaggeration
-   control (calm narration ↔ big dramatic read) from the same sample.
-6. **Dialogue mode.** Write a script like a play —
-   `SANDY: ...` / `DOCTOR: ...` — app generates each line in its voice
-   and stitches the conversation. Two voices talking is where this stops
-   being a toy.
+6. **Delivery sliders:** speed, and Chatterbox's emotion/exaggeration
+   control (calm narration ↔ big dramatic read) from the same sample —
+   per voice, and overridable per script line for one big moment.
 7. **Pronunciation dictionary.** Teach it once that a name is said
    "tren-TON," it remembers forever, per voice or global.
 8. **History.** Every generation saved with its text and voice, so a good
-   take is never lost and can be re-exported.
+   take is never lost and can be re-exported. Scripts save as projects:
+   cast, lines, takes, and pauses, reopenable any time.
 
 **Tier 3 — nice later, don't build first**
 9. Fine-tune mode: feed 10+ minutes of clean audio for a closer likeness
@@ -77,14 +93,20 @@ which mode you're in.
 
 ## How it feels to use (UX flow)
 
-Three tabs, dark with gold accents, sharp corners — same family as the bot.
+Four tabs, dark with gold accents, sharp corners — same family as the bot.
 
 - **Voices tab:** grid of voice cards (name, quality grade, sample length,
   ▶ preview). Big "+ New Voice" button → record right there or drag files
   in → watch it pick the best chunks → name it → done. Two minutes, tops.
 - **Speak tab (home):** voice picker up top, big text box, delivery
-  sliders, one gold Generate button, player + Export under it. Dialogue
-  mode is a toggle on this same tab, not a separate world.
+  sliders, one gold Generate button, player + Export under it. One voice,
+  one take — the quick tool.
+- **Script tab:** paste a full script, cast list on the left assigns a
+  voice to each character, lines on the right each with ▶ play, ↻
+  regenerate-just-this-line, and pause-after. Gold "Generate scene"
+  fills every missing/stale line; export the whole scene as one file or
+  as numbered per-line files. This is where a whole scene with a cast
+  gets made, not line by line by hand.
 - **History tab:** list of past generations, replay / re-export / delete.
 
 First run: one setup screen that downloads the model once (with a real
@@ -101,7 +123,8 @@ and says what to expect. After that, it just opens ready.
    quality grade. The hardest original code, and the quality-maker.
 3. **Core app shell.** Voices + Speak tabs, generate/play/export,
    long-text chunking with crash-safe stitching.
-4. **Dialogue mode + pronunciation dictionary + history.**
+4. **Script tab** (cast assignment, per-line takes/regenerate, pauses,
+   scene + per-line export) **+ pronunciation dictionary + history.**
 5. **Packaging.** One installer, model download on first run, updates
    that don't wipe the voice library.
 
@@ -131,11 +154,17 @@ gold accents, sharp outer corners, rounding only on inner controls —
 matching the bot.
 
 - Top bar: "Sandys Voice Box" in gold, small status dot (GPU ready /
-  CPU mode), tabs: Speak | Voices | History.
+  CPU mode), tabs: Speak | Script | Voices | History.
 - Speak tab: left column = voice cards list with ▶ previews, selected
   card gold-outlined. Right = big text box with character count,
-  sliders (Speed, Emotion), Dialogue toggle, gold Generate button,
-  waveform player with Export WAV / MP3 buttons.
+  sliders (Speed, Emotion), gold Generate button, waveform player with
+  Export WAV / MP3 buttons.
+- Script tab (the mockup view): left column = cast list, each character
+  with a voice dropdown (SANDY → Sandy, DOCTOR → Doctor, NARRATOR →
+  Narrator) plus pause-between-lines slider. Right = the script as line
+  rows: character chip, line text, take status, ▶ play, ↻ regenerate
+  this line, pause-after. Bottom: scene waveform with a colored segment
+  per voice, Play scene, Export scene WAV, Export per-line files.
 - Voices tab: card grid + dashed "+ New Voice" card; New Voice opens a
   panel: Record / Drop files here → chunk list with quality grades →
   name field → Save Voice.
