@@ -56,14 +56,28 @@ which mode you're in.
    sentences, generates chunk by chunk, stitches into one file, shows
    progress. A crash at sentence 40 of 50 shouldn't lose the first 39 —
    finished chunks are kept.
-5. **Full script, multiple voices (Script tab).** Paste a whole script
-   like a play — `NARRATOR: ...` / `SANDY: ...` / `DOCTOR: ...` — and
-   assign a library voice to each character once (the cast list). The
-   app finds every character name itself, generates line by line in the
-   right voice, and stitches one scene. Details that make it usable:
-   - **Per-line regenerate:** every line is its own take. One line sounds
-     wrong? Hit ↻ on just that line — the rest of the scene is untouched,
-     no regenerating 40 good lines to fix one bad one.
+5. **Full script, multiple voices (Script tab).** Two big buttons up
+   top — **Paste Script** and **Import Script File** — no hunting for
+   where the script goes. Paste a whole script like a play —
+   `NARRATOR: ...` / `SANDY: ...` / `DOCTOR: ...` — and assign a
+   library voice to each character once (the cast list, big easy-to-hit
+   controls with a plain "Change" label). The app finds every character
+   name itself, generates line by line in the right voice, and stitches
+   one scene. Details that make it usable:
+   - **Per-line regenerate, in plain words:** every line is its own take
+     with buttons that say **Play** and **Redo** — no mystery icons. One
+     line sounds wrong? Hit Redo on just that line — the rest of the
+     scene is untouched, no regenerating 40 good lines to fix one bad one.
+   - **Emotion per line:** each row has an Emotion picker (Calm,
+     Cheerful, Proud, Amazed…) that applies to that line only, so one
+     big moment doesn't change the whole scene.
+   - **Labeled scene timeline:** the stitched scene shows who is talking
+     in order — NARRATOR / SANDY / DOCTOR blocks with pauses labeled —
+     not anonymous colored bars.
+   - **Background music / sound effects track:** drop a track under the
+     scene with its own volume slider and "quieter under voices"
+     (ducking) so music never drowns the dialogue. Mixed into the
+     scene export; per-line files stay voice-only.
    - **Pauses you control:** a default gap between lines (slider, e.g.
      0.4s), per-line pause-after you can bump, and `[pause 2s]` written
      right in the script for a dramatic beat.
@@ -79,8 +93,10 @@ which mode you're in.
 6. **Delivery sliders:** speed, and Chatterbox's emotion/exaggeration
    control (calm narration ↔ big dramatic read) from the same sample —
    per voice, and overridable per script line for one big moment.
-7. **Pronunciation dictionary.** Teach it once that a name is said
-   "tren-TON," it remembers forever, per voice or global.
+7. **Pronunciation dictionary, reachable.** A plain **"Fix a word…"**
+   button right on the Script tab (and in Speak), not buried in
+   settings: type the word, type how it should sound ("Moody" →
+   "MOO-dee"), teach it once, it remembers forever, per voice or global.
 8. **History.** Every generation saved with its text and voice, so a good
    take is never lost and can be re-exported. Scripts save as projects:
    cast, lines, takes, and pauses, reopenable any time.
@@ -101,12 +117,18 @@ Four tabs, dark with gold accents, sharp corners — same family as the bot.
 - **Speak tab (home):** voice picker up top, big text box, delivery
   sliders, one gold Generate button, player + Export under it. One voice,
   one take — the quick tool.
-- **Script tab:** paste a full script, cast list on the left assigns a
-  voice to each character, lines on the right each with ▶ play, ↻
-  regenerate-just-this-line, and pause-after. Gold "Generate scene"
-  fills every missing/stale line; export the whole scene as one file or
-  as numbered per-line files. This is where a whole scene with a cast
-  gets made, not line by line by hand.
+- **Script tab:** big Paste Script / Import Script File buttons, cast
+  list on the left with large voice controls, lines on the right each
+  with plain **Play** / **Redo** buttons and an Emotion picker for that
+  line. Gold "Generate scene" fills every missing/stale line; labeled
+  timeline shows who talks when; a music/SFX track row with volume +
+  ducking sits under the scene; "Fix a word…" is one click away.
+  Export the whole scene as one file or as numbered per-line files.
+  This is where a whole scene with a cast gets made, not line by line
+  by hand.
+- **First-run hint:** a dismissible banner in plain steps — "New here?
+  1 Paste your script → 2 Pick a voice for each character → 3 Press
+  Generate Scene" — shown until he taps "Got it," then gone for good.
 - **History tab:** list of past generations, replay / re-export / delete.
 
 First run: one setup screen that downloads the model once (with a real
@@ -149,22 +171,28 @@ because the model already exists; we're building the box around it.
 
 ## Mockup spec (for the first visual)
 
-One window, 1100×750, dark `#121217` background, panels `#1a1a22`,
-gold accents, sharp outer corners, rounding only on inner controls —
-matching the bot.
+One window, ~1180×1210 in the mockup (taller so controls stay big),
+dark `#121217` background, panels `#1a1a22`, gold accents, sharp outer
+corners, rounding only on inner controls — matching the bot. Plain
+words on every button; no icon-only controls.
 
 - Top bar: "Sandys Voice Box" in gold, small status dot (GPU ready /
   CPU mode), tabs: Speak | Script | Voices | History.
+- First-run hint banner under the top bar (dismissible): the 3 steps.
 - Speak tab: left column = voice cards list with ▶ previews, selected
   card gold-outlined. Right = big text box with character count,
   sliders (Speed, Emotion), gold Generate button, waveform player with
   Export WAV / MP3 buttons.
-- Script tab (the mockup view): left column = cast list, each character
-  with a voice dropdown (SANDY → Sandy, DOCTOR → Doctor, NARRATOR →
-  Narrator) plus pause-between-lines slider. Right = the script as line
-  rows: character chip, line text, take status, ▶ play, ↻ regenerate
-  this line, pause-after. Bottom: scene waveform with a colored segment
-  per voice, Play scene, Export scene WAV, Export per-line files.
+- Script tab (the mockup view): big Paste Script / Import Script File
+  buttons across the top of the right side. Left column = cast list
+  with large voice controls (SANDY → Sandy, DOCTOR → Doctor, NARRATOR →
+  Narrator, each with preview + "Change"), pause-between-lines slider,
+  and a "Fix a word…" pronunciation panel. Right = the script as line
+  rows: character chip, line text, take status in plain words, Emotion
+  picker for that line, **Play** and **Redo** buttons with words on
+  them. Bottom: labeled scene timeline (who talks, in order, pauses
+  labeled), music/SFX track row with volume slider + "quieter under
+  voices" toggle, Play scene, Export scene WAV, Export per-line files.
 - Voices tab: card grid + dashed "+ New Voice" card; New Voice opens a
   panel: Record / Drop files here → chunk list with quality grades →
   name field → Save Voice.
