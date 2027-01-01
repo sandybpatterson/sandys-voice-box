@@ -1,0 +1,12 @@
+voices/
+output/
+history.json
+settings.json
+.venv/
+__pycache__/
+*.pyc
+# model files never go in git
+*.pt
+*.pth
+*.safetensors
+*.onnx
