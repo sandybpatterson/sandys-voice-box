@@ -1,66 +1,95 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Sandys Voice Box — Script mockup</title>
+<!doctype html><html><head><meta charset="utf-8"><title>Sandys Voice Box — Script mockup v2</title>
 <style>
 *{box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif}
 body{margin:0;background:#0b0b0f;color:#eee;display:flex;justify-content:center;padding:24px}
-.win{width:1100px;background:#121217;border:1px solid #333;box-shadow:0 20px 60px #000}
-.top{display:flex;align-items:center;gap:28px;padding:16px 22px;border-bottom:1px solid #2c2c38;background:#1a1a22}
-.logo{color:#e3ac1e;font-size:24px;font-weight:700}
-.tabs{display:flex;gap:6px}.tab{padding:8px 18px;border:1px solid #2c2c38;color:#bbb;border-radius:6px}
-.tab.on{background:#e3ac1e;color:#121217;font-weight:700;border-color:#e3ac1e}
-.dot{margin-left:auto;color:#9c9}.dot b{color:#7dd87d}
-.main{display:grid;grid-template-columns:300px 1fr;min-height:600px}
-.left{border-right:1px solid #2c2c38;padding:18px;background:#15151b}
-h3{margin:0 0 12px;color:#e3ac1e;font-size:13px;letter-spacing:2px}
-.cast{background:#1a1a22;border:1px solid #2c2c38;border-radius:8px;padding:12px 14px;margin-bottom:10px}
-.cast b{letter-spacing:1px}.cast small{color:#999;display:block;margin-top:2px}
-.voice{margin-top:8px;border:1px solid #e3ac1e;color:#e3ac1e;border-radius:6px;padding:7px 10px;display:flex;justify-content:space-between}
-.new{border:1px dashed #e3ac1e;color:#e3ac1e;text-align:center;padding:13px;border-radius:8px;font-weight:700}
-.pause{margin-top:18px;background:#121217;border:1px solid #2c2c38;padding:14px;border-radius:8px;color:#bbb;font-size:13px}
-input[type=range]{width:100%;accent-color:#e3ac1e}
+.win{width:1180px;background:#121217;border:1px solid #333;box-shadow:0 20px 60px #000}
+.top{display:flex;align-items:center;gap:26px;padding:16px 22px;border-bottom:1px solid #2c2c38;background:#1a1a22}
+.logo{color:#e3ac1e;font-size:25px;font-weight:800}
+.tabs{display:flex;gap:6px}.tab{padding:10px 20px;border:1px solid #2c2c38;color:#bbb;border-radius:6px;font-size:16px}
+.tab.on{background:#e3ac1e;color:#121217;font-weight:800;border-color:#e3ac1e}
+.dot{margin-left:auto;color:#bbb}.dot b{color:#7dd87d}
+.hint{display:flex;gap:14px;align-items:center;background:#26220f;border-bottom:1px solid #e3ac1e;padding:12px 22px;font-size:16px}
+.hint b{color:#e3ac1e}.hint .x{margin-left:auto;color:#bbb;border:1px solid #555;padding:6px 12px;border-radius:6px}
+.main{display:grid;grid-template-columns:330px 1fr}
+.left{border-right:1px solid #2c2c38;padding:20px;background:#15151b}
+h3{margin:0 0 14px;color:#e3ac1e;font-size:13px;letter-spacing:2px}
+.cast{background:#1a1a22;border:1px solid #2c2c38;border-radius:10px;padding:16px;margin-bottom:14px}
+.cast b{font-size:19px;letter-spacing:1px}.cast small{color:#999;display:block;margin-top:3px;font-size:14px}
+.voice{margin-top:12px;border:2px solid #e3ac1e;color:#e3ac1e;border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;font-size:18px;font-weight:700;background:#121217}
+.new{border:2px dashed #e3ac1e;color:#e3ac1e;text-align:center;padding:16px;border-radius:10px;font-weight:800;font-size:17px}
+.panel{margin-top:20px;background:#121217;border:1px solid #2c2c38;padding:16px;border-radius:10px;color:#bbb;font-size:15px;line-height:1.45}
+input[type=range]{width:100%;accent-color:#e3ac1e;height:28px}
 .right{padding:22px}
-.line{display:grid;grid-template-columns:104px 1fr auto auto auto;gap:12px;align-items:center;background:#1a1a22;border:1px solid #2c2c38;border-radius:8px;padding:12px 14px;margin-bottom:10px}
-.chip{font-weight:800;font-size:12px;letter-spacing:1px;padding:6px 8px;border-radius:5px;text-align:center;color:#121217}
+.import{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.big{padding:20px;border-radius:10px;font-size:20px;font-weight:800;text-align:center;cursor:pointer}
+.paste{background:#e3ac1e;color:#121217;border:0}
+.importfile{background:#1a1a22;color:#e3ac1e;border:2px solid #e3ac1e}
+.line{display:grid;grid-template-columns:112px 1fr 150px 86px 86px;gap:12px;align-items:center;background:#1a1a22;border:1px solid #2c2c38;border-radius:10px;padding:14px;margin-bottom:12px}
+.chip{font-weight:800;font-size:13px;letter-spacing:1px;padding:9px 8px;border-radius:6px;text-align:center;color:#121217}
 .sandy{background:#e3ac1e}.doctor{background:#7dd87d}.narr{background:#8ab4f8}
-.line p{margin:0;color:#eee}.line small{color:#888}
-.icon{width:36px;height:36px;border-radius:50%;border:1px solid #e3ac1e;color:#e3ac1e;display:grid;place-items:center}
-.gap{color:#888;font-size:12px;white-space:nowrap}
-.pause-line{text-align:center;color:#888;font-size:12px;letter-spacing:2px;margin:2px 0 10px}
-.gen{width:100%;background:#e3ac1e;color:#121217;border:0;padding:15px;font-size:17px;font-weight:800;border-radius:8px;cursor:pointer;margin-top:4px}
-.player{margin-top:16px;background:#1a1a22;border:1px solid #2c2c38;padding:16px;border-radius:8px}
-.scene{display:flex;gap:3px;height:34px;align-items:stretch}
-.scene i{border-radius:3px}
-.btns{display:flex;gap:10px;margin-top:14px}.btn{border:1px solid #e3ac1e;color:#e3ac1e;padding:10px 16px;border-radius:6px}
-.foot{display:flex;gap:20px;padding:12px 22px;border-top:1px solid #2c2c38;color:#999;font-size:13px;background:#1a1a22}
-.badge{color:#121217;background:#7dd87d;padding:2px 10px;border-radius:20px;font-weight:700}
+.line p{margin:0;color:#eee;font-size:17px;line-height:1.35}.line small{color:#999;font-size:13px}
+.emotion{border:1px solid #555;color:#eee;border-radius:8px;padding:11px;font-size:15px;background:#121217}
+.emotion small{display:block;color:#999;font-size:11px;letter-spacing:1px}
+.btn{border:2px solid #e3ac1e;color:#e3ac1e;padding:12px 8px;border-radius:8px;text-align:center;font-weight:800;font-size:16px;background:#121217}
+.btn.redo{color:#121217;background:#e3ac1e}
+.pause-line{text-align:center;color:#999;font-size:13px;letter-spacing:2px;margin:2px 0 12px}
+.tools{display:flex;gap:12px;margin:4px 0 14px}
+.tool{border:1px solid #555;color:#eee;padding:12px 18px;border-radius:8px;font-size:16px;background:#1a1a22}
+.tool b{color:#e3ac1e}
+.gen{width:100%;background:#e3ac1e;color:#121217;border:0;padding:18px;font-size:19px;font-weight:800;border-radius:10px;cursor:pointer}
+.player{margin-top:18px;background:#1a1a22;border:1px solid #2c2c38;padding:18px;border-radius:10px}
+.tl-label{color:#bbb;font-size:13px;letter-spacing:2px;margin:0 0 8px}
+.scene{display:flex;gap:3px;height:46px}
+.scene i{border-radius:4px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#121217;overflow:hidden;white-space:nowrap}
+.scene .gap{background:#333;color:#999}
+.music{display:grid;grid-template-columns:190px 1fr 150px;gap:16px;align-items:center;margin-top:16px;background:#121217;border:1px solid #2c2c38;border-radius:10px;padding:14px 16px}
+.music b{color:#c9a7eb}.music small{color:#999;display:block}
+.duck{color:#bbb;font-size:14px}.duck b{color:#7dd87d}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.btns .btn{padding:12px 18px}
+.foot{display:flex;gap:20px;padding:13px 22px;border-top:1px solid #2c2c38;color:#999;font-size:14px;background:#1a1a22;align-items:center}
+.badge{color:#121217;background:#7dd87d;padding:3px 12px;border-radius:20px;font-weight:800}
 </style></head><body><div class="win">
-<div class="top"><div class="logo">🎙 Sandys Voice Box</div>
+<div class="top"><div class="logo">Sandys Voice Box</div>
 <div class="tabs"><div class="tab">Speak</div><div class="tab on">Script</div><div class="tab">Voices</div><div class="tab">History</div></div>
 <div class="dot"><b>●</b> GPU ready</div></div>
+<div class="hint"><b>New here?</b><span>1&nbsp; Paste your script &nbsp;→&nbsp; 2&nbsp; Pick a voice for each character &nbsp;→&nbsp; 3&nbsp; Press Generate Scene</span><span class="x">Got it ✕</span></div>
 <div class="main">
 <div class="left"><h3>CAST — WHO SOUNDS LIKE WHO</h3>
-<div class="cast"><b>SANDY</b><small>14 lines</small><div class="voice"><span>▶ Sandy</span><span>▾</span></div></div>
-<div class="cast"><b>DOCTOR</b><small>11 lines</small><div class="voice"><span>▶ Doctor</span><span>▾</span></div></div>
-<div class="cast"><b>NARRATOR</b><small>6 lines</small><div class="voice"><span>▶ Narrator</span><span>▾</span></div></div>
+<div class="cast"><b>SANDY</b><small>14 lines</small><div class="voice"><span>▶&nbsp; Sandy</span><span>Change ▾</span></div></div>
+<div class="cast"><b>DOCTOR</b><small>11 lines</small><div class="voice"><span>▶&nbsp; Doctor</span><span>Change ▾</span></div></div>
+<div class="cast"><b>NARRATOR</b><small>6 lines</small><div class="voice"><span>▶&nbsp; Narrator</span><span>Change ▾</span></div></div>
 <div class="new">+ Add character</div>
-<div class="pause"><h3>PAUSES</h3>
-Between lines: <b style="color:#e3ac1e">0.4s</b><input type="range" value="20">
-<div style="margin-top:8px">Or write <code style="color:#e3ac1e">[pause 2s]</code> in the script for a dramatic beat.</div></div>
+<div class="panel"><h3>PAUSES BETWEEN LINES</h3>
+Gap: <b style="color:#e3ac1e">0.4 seconds</b><input type="range" value="20">
+Or write <code style="color:#e3ac1e">[pause 2s]</code> in the script for a dramatic beat.</div>
+<div class="panel"><h3>WORDS IT SAYS WRONG?</h3>
+Teach it once, it remembers.<br><br>
+<div class="btn">Fix a word…</div>
+<div style="margin-top:10px;color:#999">Example: “Moody” → say “MOO-dee”</div></div>
 </div>
-<div class="right"><h3>SCRIPT — PASTE IT, CAST IT, GENERATE THE SCENE</h3>
-<div class="line"><div class="chip narr">NARRATOR</div><div><p>New Year's Eve, eleven fifty-nine. The box was finally ready.</p><small>take ✓ · 4.1s</small></div><div class="icon">▶</div><div class="icon">↻</div><div class="gap">pause 0.4s</div></div>
-<div class="line"><div class="chip sandy">SANDY</div><div><p>Okay. Everybody in? Doctor, say something smart.</p><small>take ✓ · 3.2s</small></div><div class="icon">▶</div><div class="icon">↻</div><div class="gap">pause 0.4s</div></div>
-<div class="line"><div class="chip doctor">DOCTOR</div><div><p>Your voices, your computer, no tokens ever.</p><small>take ✓ · 2.8s</small></div><div class="icon">▶</div><div class="icon">↻</div><div class="gap">pause 0.4s</div></div>
-<div class="pause-line">— [pause 2s] —</div>
-<div class="line"><div class="chip sandy">SANDY</div><div><p>...It works. It actually works.</p><small style="color:#e3ac1e">edited — needs regenerate ↻</small></div><div class="icon">▶</div><div class="icon">↻</div><div class="gap">pause 0.8s</div></div>
-<div class="line"><div class="chip narr">NARRATOR</div><div><p>And nobody paid a single token.</p><small>take ✓ · 2.4s</small></div><div class="icon">▶</div><div class="icon">↻</div><div class="gap">end</div></div>
-<button class="gen">▶ &nbsp;GENERATE SCENE — 1 LINE TO DO, 4 TAKES KEPT</button>
-<div class="player"><div class="scene">
-<i style="flex:4.1;background:#8ab4f8"></i><i style="flex:.4;background:#333"></i>
-<i style="flex:3.2;background:#e3ac1e"></i><i style="flex:.4;background:#333"></i>
-<i style="flex:2.8;background:#7dd87d"></i><i style="flex:2;background:#333"></i>
-<i style="flex:2.2;background:#e3ac1e;opacity:.45"></i><i style="flex:.8;background:#333"></i>
-<i style="flex:2.4;background:#8ab4f8"></i></div>
+<div class="right">
+<div class="import"><button class="big paste">📋&nbsp; PASTE SCRIPT</button><button class="big importfile">📁&nbsp; IMPORT SCRIPT FILE</button></div>
+<h3>YOUR SCRIPT — ONE ROW PER LINE</h3>
+<div class="line"><div class="chip narr">NARRATOR</div><div><p>New Year's Eve, eleven fifty-nine. The box was finally ready.</p><small>Take ready · 4.1 seconds</small></div><div class="emotion"><small>EMOTION</small>Calm ▾</div><div class="btn">▶ Play</div><div class="btn redo">↻ Redo</div></div>
+<div class="line"><div class="chip sandy">SANDY</div><div><p>Okay. Everybody in? Doctor, say something smart.</p><small>Take ready · 3.2 seconds</small></div><div class="emotion"><small>EMOTION</small>Cheerful ▾</div><div class="btn">▶ Play</div><div class="btn redo">↻ Redo</div></div>
+<div class="line"><div class="chip doctor">DOCTOR</div><div><p>Your voices, your computer, no tokens ever.</p><small>Take ready · 2.8 seconds</small></div><div class="emotion"><small>EMOTION</small>Proud ▾</div><div class="btn">▶ Play</div><div class="btn redo">↻ Redo</div></div>
+<div class="pause-line">— PAUSE 2 SECONDS —</div>
+<div class="line"><div class="chip sandy">SANDY</div><div><p>...It works. It actually works.</p><small style="color:#e3ac1e">You edited this line — press Redo</small></div><div class="emotion"><small>EMOTION</small>Amazed ▾</div><div class="btn">▶ Play</div><div class="btn redo">↻ Redo</div></div>
+<div class="line"><div class="chip narr">NARRATOR</div><div><p>And nobody paid a single token.</p><small>Take ready · 2.4 seconds</small></div><div class="emotion"><small>EMOTION</small>Calm ▾</div><div class="btn">▶ Play</div><div class="btn redo">↻ Redo</div></div>
+<div class="tools"><div class="tool">🗣 <b>Fix a word</b> — pronunciation</div><div class="tool">Emotion applies to <b>that line only</b></div></div>
+<button class="gen">▶&nbsp; GENERATE SCENE — 1 LINE TO DO, 4 TAKES KEPT</button>
+<div class="player">
+<p class="tl-label">SCENE TIMELINE — WHO IS TALKING, IN ORDER</p>
+<div class="scene">
+<i style="flex:4.1;background:#8ab4f8">NARRATOR</i><i class="gap" style="flex:.7">pause</i>
+<i style="flex:3.2;background:#e3ac1e">SANDY</i><i class="gap" style="flex:.7">pause</i>
+<i style="flex:2.8;background:#7dd87d">DOCTOR</i><i class="gap" style="flex:2">pause 2s</i>
+<i style="flex:2.2;background:#e3ac1e;opacity:.5">SANDY ↻</i><i class="gap" style="flex:.9">pause</i>
+<i style="flex:2.4;background:#8ab4f8">NARRATOR</i></div>
+<div class="music"><div><b>♪ MUSIC / SOUND EFFECTS</b><small>rain-and-piano.mp3</small></div>
+<div>Volume <b style="color:#e3ac1e">25%</b><input type="range" value="25"></div>
+<div class="duck">Quieter under voices<br><b>● ON</b> &nbsp;·&nbsp; <span style="color:#e3ac1e">Change track</span></div></div>
 <div class="btns"><div class="btn">▶ Play scene</div><div class="btn">Export scene WAV</div><div class="btn">Export per-line files</div><div class="btn">Save project</div></div></div>
 </div></div>
-<div class="foot"><span>Model: Chatterbox (MIT)</span><span class="badge">OFFLINE · $0 per use</span><span style="margin-left:auto">31 lines · 3 voices · crash-safe takes</span></div>
+<div class="foot"><span>Model: Chatterbox (MIT)</span><span class="badge">OFFLINE · $0 per use</span><span style="margin-left:auto">31 lines · 3 voices · music track · crash-safe takes</span></div>
 </div></body></html>
