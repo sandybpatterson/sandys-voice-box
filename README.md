@@ -27,13 +27,16 @@ faster than real time; CPU works, slower.
 2. Type → generate → play → export WAV/MP3
 3. Unlimited voice library with previews
 4. Long text, chunked and crash-safe
-5. Speed / emotion sliders, dialogue mode, pronunciation dictionary, history
+5. **Script mode:** paste a full multi-character script, assign a voice
+   to each character, generate the whole scene — per-line regenerate,
+   controllable pauses, export one scene file or numbered per-line files
+6. Speed / emotion sliders, pronunciation dictionary, history
 
 Full thinking: [plan.md](plan.md)
 
 ## Status
 
 Planning / mockup stage. Build order, hardest first: prove the engine
-on the target PC, sample picker, app shell, dialogue, packaging.
+on the target PC, sample picker, app shell, script mode, packaging.
 
 Clone only your own voice or voices of people who agree.
