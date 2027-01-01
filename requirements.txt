@@ -1,0 +1,3 @@
+# App core is Python stdlib only (Tkinter included with python.org Python).
+# Nothing to install here. The voice engine is separate:
+#   pip install -r requirements-engine.txt
