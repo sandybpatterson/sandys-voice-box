@@ -27,10 +27,14 @@ faster than real time; CPU works, slower.
 2. Type → generate → play → export WAV/MP3
 3. Unlimited voice library with previews
 4. Long text, chunked and crash-safe
-5. **Script mode:** paste a full multi-character script, assign a voice
-   to each character, generate the whole scene — per-line regenerate,
-   controllable pauses, export one scene file or numbered per-line files
-6. Speed / emotion sliders, pronunciation dictionary, history
+5. **Script mode:** big Paste Script / Import Script File buttons,
+   assign a voice to each character with large cast controls, generate
+   the whole scene — plain Play / Redo buttons per line, emotion picker
+   per line, controllable pauses, labeled scene timeline (who talks
+   when), background music/SFX track with volume + ducking under
+   voices, export one scene file or numbered per-line files
+6. Speed / emotion sliders, "Fix a word…" pronunciation button right
+   where you need it, history, dismissible first-run 3-step hint
 
 Full thinking: [plan.md](plan.md)
 
